@@ -3,21 +3,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SuperBButter - House & 3D World Map</title>
+<title>SuperBButter - House</title>
 <link rel="icon" type="image/x-icon" href="https://drive.google.com/thumbnail?id=1aTumT9SN2pzCyOtInZyv85ksTcZyv5g1&sz=w1000">
+<link rel="preload" href="https://drive.google.com/thumbnail?id=1e3zyO1VT4FCB020UAEmq5fOThW2R38SL&sz=w1600" as="image">
 <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
 :root {
+  /* 🎨 โทนสีครีม - ม่วงพาสเทล 🎨 */
   --bg: #FFF8EC; 
   --img-bg-pale: #FFFDF8; 
   --main: #C4A4F7; 
   --dark: #6B4E90; 
   --darker: #4A316A; 
   --white: rgba(255, 255, 255, 0.95);
-  --glass: rgba(255, 255, 255, 0.75); 
-  --glow: rgba(196, 164, 247, 0.35); 
+  --glass: rgba(255, 255, 255, 0.6); 
+  --glow: rgba(196, 164, 247, 0.3); 
   --transition: 0.3s ease;
+  
+  /* 🎨 โทนสีสำหรับไอคอนวงกลม 🎨 */
+  --badge-personal: #E2CBFF;   
+  --badge-commercial: #B084F5; 
+  --badge-full: #8963BA;       
+  --badge-taken: #CBB2FF;      
+  --badge-single: #F2E6FF;     
+  --badge-none: #9CA3AF;       
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Mitr', sans-serif; }
@@ -28,56 +38,83 @@ button, input, select, textarea {
 
 select {
     background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B4E90' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
-    background-repeat: no-repeat; background-position: right 14px center; background-size: 16px; padding-right: 38px !important; 
+    background-repeat: no-repeat; background-position: right 15px center; background-size: 16px; padding-right: 40px !important; 
 }
 
 body { background: var(--bg); background-image: linear-gradient(135deg, #FFF8EC 0%, #F7EFFF 100%); display: flex; flex-direction: column; align-items: center; color: var(--dark); min-height: 100vh; }
 body.locked { overflow: hidden; }
 
+.no-save {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
 /* Header */
-header { width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 16px; }
-.logo-wrapper { position: relative; width: 104px; height: 104px; margin-bottom: 6px; }
-.logo { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; box-shadow: 0 10px 25px var(--glow); border: 4px solid #fff; background: #fff; }
-.logo img { width: 100%; height: 100%; object-fit: cover; }
-h1 { font-size: 24px; margin-bottom: 8px; background: linear-gradient(90deg, var(--darker), var(--dark)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 600; }
+header { width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 20px; background: transparent; }
+.logo-wrapper { position: relative; width: 150px; height: 150px; margin-bottom: 5px; }
+.logo { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; box-shadow: 0 10px 30px var(--glow); transition: var(--transition); border: 5px solid #fff; position: relative; z-index: 2; }
+.logo img { width: 100%; height: 100%; object-fit: cover; background-color: #fff; }
+h1 { font-size: 28px; margin-bottom: 10px; background: linear-gradient(90deg, var(--darker), var(--dark)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 600; }
 
-/* Navigation Bar */
-.nav-bar { width: 96%; max-width: 640px; backdrop-filter: blur(15px); background: rgba(255, 255, 255, 0.92); display: flex; justify-content: space-between; padding: 6px; border-radius: 35px; box-shadow: 0 8px 25px rgba(107, 78, 144, 0.12); z-index: 100; border: 1px solid #fff; margin-bottom: 8px; gap: 4px; overflow-x: auto; }
-.nav-item { text-decoration: none; color: var(--dark); font-size: 12px; font-weight: 500; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: var(--transition); padding: 7px 10px; border-radius: 22px; flex: 1; min-width: 78px; }
-.nav-item span { line-height: 1.25; white-space: nowrap; }
-.nav-item.active { background: var(--dark); color: #fff; box-shadow: 0 4px 12px rgba(107, 78, 144, 0.25); }
+.nav-bar { width: 95%; max-width: 560px; backdrop-filter: blur(15px); background: rgba(255, 255, 255, 0.9); display: flex; justify-content: space-around; padding: 8px 6px; border-radius: 35px; box-shadow: 0 8px 25px rgba(107, 78, 144, 0.1); z-index: 1000; border: 1px solid rgba(255, 255, 255, 0.8); margin-bottom: 5px; gap: 3px; }
+.nav-item { text-decoration: none; color: var(--dark); font-size: 12px; font-weight: 500; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: var(--transition); padding: 6px 8px; border-radius: 20px; flex: 1; }
+.nav-item span { line-height: 1.2; white-space: nowrap; }
+.nav-item.active { background: var(--dark); color: #fff; box-shadow: 0 4px 12px rgba(107, 78, 144, 0.2); }
 
-/* Rules Gate */
-#rules-gate { position: fixed; inset: 0; background: linear-gradient(135deg, #FFF8EC 0%, #F7EFFF 100%); z-index: 9999; display: flex; justify-content: center; align-items: flex-start; padding: 35px 15px; overflow-y: auto; transition: opacity 0.35s ease; }
-.gate-content { max-width: 500px; width: 100%; text-align: center; }
-.rule-box { background: rgba(255, 255, 255, 0.85); padding: 15px; border-radius: 16px; font-size: 13px; line-height: 1.65; border: 1px dashed var(--main); text-align: left; }
-.highlight { color: #8c52e8; font-weight: 600; }
-.btn-accept { font-size: 15px; padding: 14px; margin-top: 16px; cursor: pointer; width: 100%; background: linear-gradient(135deg, #C4A4F7, #9B68ED); color: #fff; border-radius: 18px; font-weight: 600; border: none; box-shadow: 0 6px 18px rgba(155, 104, 237, 0.35); transition: 0.25s; }
-.btn-accept:hover { transform: translateY(-2px); }
-
-/* Main Container */
-#main-wrapper { display: none; width: 100%; max-width: 960px; opacity: 0; transition: opacity 0.35s ease; }
-.container { width: 100%; padding: 6px 15px 60px; }
-.page { display: none; animation: fadeIn 0.3s ease; }
+#rules-gate { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--bg); background-image: linear-gradient(135deg, #FFF8EC 0%, #F7EFFF 100%); z-index: 9999; display: flex; flex-direction: column; align-items: center; padding: 40px 15px; overflow-y: auto; transition: opacity 0.5s ease; }
+.gate-content { max-width: 500px; width: 100%; animation: fadeIn 0.6s ease; text-align: center; }
+#main-wrapper { display: none; width: 100%; max-width: 760px; opacity: 0; transition: opacity 0.5s ease; }
+.container { width: 100%; padding: 10px 15px 50px; }
+.page { display: none; animation: fadeIn 0.4s ease; }
 .page.active { display: block; }
-@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-.section { backdrop-filter: blur(12px); background: var(--glass); border-radius: 25px; padding: 18px; margin-bottom: 16px; box-shadow: 0 10px 30px rgba(107, 78, 144, 0.06); border: 1px solid rgba(255, 255, 255, 0.8); }
+.section { backdrop-filter: blur(10px); background: var(--glass); border-radius: 25px; padding: 20px; margin-bottom: 15px; box-shadow: 0 10px 30px rgba(107, 78, 144, 0.05); border: 1px solid rgba(255, 255, 255, 0.6); }
+.category-header { display: inline-flex; align-items: center; background: #fff; border: 2px solid var(--main); padding: 8px 25px; border-radius: 50px; margin-bottom: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+.category-header h2 { font-size: 18px; color: var(--dark); margin: 0; font-weight: 600; display: flex; align-items: center; gap: 6px; }
 
-/* Menu Cards for Bread / Cake / Drink */
-.category-header { display: inline-flex; align-items: center; background: #fff; border: 2px solid var(--main); padding: 7px 22px; border-radius: 50px; margin-bottom: 14px; }
-.category-header h2 { font-size: 18px; color: var(--dark); font-weight: 600; }
-.category-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 15px; }
-.menu-card { background: rgba(255,255,255,0.9); border: 1px solid var(--main); border-radius: 20px; overflow: hidden; box-shadow: 0 4px 12px rgba(107, 78, 144, 0.05); transition: 0.25s; }
+.category-container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; align-items: start; }
+.menu-card { background: rgba(255, 255, 255, 0.85); border: 1px solid var(--main); border-radius: 20px; margin: 0; overflow: hidden; box-shadow: 0 4px 12px rgba(107, 78, 144, 0.05); transition: var(--transition); width: 100%; }
 .menu-card:hover { transform: translateY(-3px); }
-.menu-img-wrapper { aspect-ratio: 4/3; background: #fff; overflow: hidden; border-bottom: 1px solid rgba(196,164,247,0.3); }
-.menu-img { width: 100%; height: 100%; object-fit: cover; }
-.menu-title-row { padding: 12px; }
-.menu-title { font-weight: 600; color: var(--darker); font-size: 15px; margin-bottom: 6px; }
-.extra-info-box { background: #F7EFFF; padding: 8px 10px; border-radius: 12px; font-size: 12px; color: var(--darker); border-left: 3px solid var(--main); }
+.menu-img-wrapper { position: relative; width: 100%; background-color: #ffffff; border-bottom: 1px solid rgba(196, 164, 247, 0.3); }
+.menu-img { width: 100%; height: auto; aspect-ratio: 879 / 1024; object-fit: cover; display: block; pointer-events: none; }
+.menu-title-row { display: flex; flex-direction: column; align-items: flex-start; padding: 12px 10px; gap: 5px; }
+.menu-title { font-weight: 500; color: var(--dark); font-size: 13px; flex: 1; display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+.extra-info-box { background: rgba(255, 255, 255, 0.7); padding: 10px 12px; border-radius: 12px; font-size: 12px; line-height: 1.5; color: var(--darker); margin-bottom: 10px; border-left: 3px solid var(--main); text-align: left; width: 100%; }
+
+.rule-box { background: rgba(255, 255, 255, 0.7); padding: 15px; border-radius: 15px; font-size: 13px; line-height: 1.6; border: 1px dashed var(--main); text-align: left; }
+.highlight { color: #9B68ED; font-weight: 500; } 
+.btn-accept { font-size: 16px; padding: 15px; margin-top: 15px; animation: pulse 2s infinite; cursor: pointer; width: 100%; background: var(--main); color: #fff; border-radius: 20px; font-weight: 600; border: none; display: flex; align-items: center; justify-content: center; gap: 8px; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(196, 164, 247, 0.7); } 70% { box-shadow: 0 0 0 10px rgba(176, 132, 245, 0); } 100% { box-shadow: 0 0 0 0 rgba(176, 132, 245, 0); } }
+
+/* ดาวตกแต่ง */
+.floating-star { position: absolute; z-index: 5; filter: drop-shadow(0 4px 6px rgba(196, 164, 247, 0.2)); }
+.star-1 { top: -15px; left: -10px; color: #E2CBFF; width: 28px; animation: floatStar 3.2s ease-in-out infinite; } 
+.star-2 { top: 15px; right: -25px; color: #6B4E90; width: 14px; animation: floatStar 2.5s ease-in-out infinite 0.5s; } 
+.star-3 { top: 55%; left: -30px; color: #CBB2FF; width: 18px; animation: floatStar 3.5s ease-in-out infinite 1.2s; } 
+.star-4 { bottom: -10px; right: -15px; color: #9B68ED; width: 24px; animation: floatStar 2.8s ease-in-out infinite 0.8s; } 
+.star-5 { bottom: 10px; left: 15px; color: #B084F5; width: 12px; animation: floatStar 3s ease-in-out infinite 2s; } 
+@keyframes floatStar { 0%, 100% { transform: translateY(0) scale(1) rotate(0deg); } 50% { transform: translateY(-10px) scale(1.1) rotate(5deg); } }
+
+/* Status Lights */
+.status-light { width: 12px; height: 12px; border-radius: 50%; display: inline-block; margin-right: 5px; flex-shrink: 0;}
+.status-sp-ota { background: #CBB2FF; box-shadow: 0 0 8px #CBB2FF; }
+.status-eo { background: #6B4E90; box-shadow: 0 0 8px #6B4E90; }
+.status-forever { background: #9CA3AF; }
+
+/* ไอคอนวงกลม */
+.usage-badge { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0; box-shadow: 0 2px 5px rgba(0,0,0,0.15); }
+.usage-personal { background: var(--badge-personal); } 
+.usage-commercial { background: var(--badge-commercial); } 
+.usage-full { background: var(--badge-full); } 
+.love-taken { background: var(--badge-taken); } 
+.love-single { background: var(--badge-single); } 
+.love-none { background: var(--badge-none); } 
 
 /* =========================================================
-   🌍 3D WORLD MAP STYLES
+   🗺️ 3D WORLD MAP STYLES
    ========================================================= */
 .map-top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
 .map-action-btns { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -93,7 +130,6 @@ h1 { font-size: 24px; margin-bottom: 8px; background: linear-gradient(90deg, var
 .btn-danger { background: #ffe4ec; color: #b83260; border: 1px solid #f7b5c9; }
 .btn-danger:hover { background: #ffd0de; }
 
-/* District Selector Strip */
 .district-strip {
     display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px;
     scrollbar-width: thin; scrollbar-color: var(--main) transparent;
@@ -110,11 +146,10 @@ h1 { font-size: 24px; margin-bottom: 8px; background: linear-gradient(90deg, var
     box-shadow: 0 4px 12px rgba(107, 78, 144, 0.25); font-weight: 600;
 }
 
-/* 3D Viewport */
 .map-viewport {
     position: relative;
     width: 100%;
-    height: 440px;
+    height: 430px;
     border-radius: 24px;
     overflow: hidden;
     border: 2px solid #fff;
@@ -153,7 +188,7 @@ h1 { font-size: 24px; margin-bottom: 8px; background: linear-gradient(90deg, var
 
 .iso-board {
     position: relative;
-    width: 360px; height: 360px;
+    width: 340px; height: 340px;
     transform-style: preserve-3d;
     transform: rotateX(56deg) rotateZ(var(--map-rot, 38deg));
     transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), background 0.4s ease;
@@ -162,7 +197,7 @@ h1 { font-size: 24px; margin-bottom: 8px; background: linear-gradient(90deg, var
     background-image:
         linear-gradient(to right, rgba(255,255,255,0.32) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(255,255,255,0.32) 1px, transparent 1px);
-    background-size: 36px 36px;
+    background-size: 34px 34px;
 }
 
 .iso-pin {
@@ -213,9 +248,8 @@ h1 { font-size: 24px; margin-bottom: 8px; background: linear-gradient(90deg, var
     padding: 0 4px; border: 1.5px solid #fff;
 }
 
-/* Location Cards List below Map */
 .places-grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
     gap: 14px; margin-top: 14px;
 }
 .place-card {
@@ -244,10 +278,10 @@ h1 { font-size: 24px; margin-bottom: 8px; background: linear-gradient(90deg, var
 }
 
 /* Modals */
-.modal { display: none; position: fixed; z-index: 3000; inset: 0; background: rgba(45, 25, 70, 0.45); backdrop-filter: blur(5px); overflow-y: auto; padding: 20px 12px; }
+.modal { display: none; position: fixed; z-index: 4000; inset: 0; background: rgba(45, 25, 70, 0.45); backdrop-filter: blur(5px); overflow-y: auto; padding: 20px 12px; }
 .modal-content {
     background: #FFFDF9; margin: 2% auto; padding: 22px; border-radius: 24px;
-    width: 100%; max-width: 540px; border: 2px solid var(--main);
+    width: 100%; max-width: 520px; border: 2px solid var(--main);
     box-shadow: 0 18px 45px rgba(45, 25, 70, 0.25); animation: fadeIn 0.25s ease;
     color: var(--darker);
 }
@@ -273,23 +307,65 @@ textarea.form-control { min-height: 75px; resize: vertical; }
 .lore-room-badge { background: #EDE0FF; color: var(--darker); font-size: 11px; padding: 2px 8px; border-radius: 10px; font-weight: 600; }
 .lore-story-text { font-size: 13px; line-height: 1.55; color: #4b3869; white-space: pre-line; background: #FFFDF8; padding: 8px 10px; border-radius: 10px; border-left: 3px solid var(--main); }
 </style>
+
+<script>
+function acceptRules() {
+    try {
+        const gate = document.getElementById('rules-gate');
+        const mainWrapper = document.getElementById('main-wrapper');
+        if (gate) {
+            gate.style.opacity = '0';
+            gate.style.pointerEvents = 'none';
+        }
+        setTimeout(() => {
+            if (gate) gate.style.display = 'none';
+            if (mainWrapper) {
+                mainWrapper.style.display = 'flex';
+                mainWrapper.style.flexDirection = 'column';
+                mainWrapper.style.alignItems = 'center';
+                mainWrapper.style.opacity = '1';
+            }
+            document.body.classList.remove('locked');
+            if (typeof renderMap3D === 'function') renderMap3D();
+        }, 400);
+    } catch (e) {
+        console.error("Error in acceptRules:", e);
+    }
+}
+</script>
 </head>
 
 <body class="locked">
 
-<!-- Rules Gate -->
+<!-- กติกาการเข้าชมครัว (คงข้อความเดิมทั้งหมด) -->
 <div id="rules-gate">
-  <div class="gate-content section">
-    <div style="width: 80px; height: 80px; margin: 0 auto 12px; border-radius: 50%; overflow: hidden; border: 3px solid #fff; box-shadow: 0 6px 16px var(--glow);">
-      <img src="https://drive.google.com/thumbnail?id=1aTumT9SN2pzCyOtInZyv85ksTcZyv5g1&sz=w1000" alt="Logo" style="width:100%;height:100%;object-fit:cover;">
+  <div class="gate-content section center">
+    <div style="width: 80px; height: 80px; margin: 0 auto 15px; border-radius: 50%; overflow: hidden; border: 3px solid #fff; box-shadow: 0 5px 15px var(--glow);">
+      <img src="https://drive.google.com/thumbnail?id=1aTumT9SN2pzCyOtInZyv85ksTcZyv5g1&sz=w1000" alt="Logo" style="width: 100%; height: 100%; object-fit: cover;">
     </div>
-    <h2 style="font-size:20px;margin-bottom:10px;">กติกาการเข้าชมครัว & แผนที่ 3D</h2>
+    
+    <h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 5px;"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg> กติกาการเข้าชมครัว</h2>
     <div class="rule-box">
-      <p><strong>กรุณาอ่านรายละเอียดก่อนเข้าใช้งาน</strong></p>
-      <p>ยินดีต้อนรับสู่ร้าน <strong>SuperBButter</strong> และโลกจำลอง 3D ที่คุณสามารถสร้างเขต สถานที่ และเขียนสตอรี่ของตัวละครลงในจุดต่าง ๆ ได้อย่างอิสระ</p>
-      <p class="highlight" style="margin-top:8px;">ห้ามนำรูปภาพหรือดีไซน์ไปคัดลอกหรือแอบอ้างโดยไม่ได้รับอนุญาต</p>
+      <p><strong>กรุณาอ่านรายละเอียดให้ครบถ้วน</strong></p>
+      <p>ก่อนเข้าสู่ครัวเข้าชมขนมของเรา กรุณาอ่านและทำตามประกาศอย่างเคร่งครัด !</p>
+      <p>สามารถชื่นชมเด็ก ๆ และอุ้มไปวาดได้แต่ขอความร่วมมือ <span style="text-decoration: underline;">แจ้งให้ทางร้านทราบก่อน</span>นะคะ</p>
     </div>
-    <button class="btn-accept" onclick="acceptRules()">รับทราบและเข้าสู่แผนที่ 3D</button>
+
+    <h2 style="margin-top: 20px; color: #9B68ED;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 5px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg> Warning</h2>
+    <div class="rule-box" style="background: rgba(255,255,255,0.9); border-color: #9B68ED; box-shadow: 0 4px 15px rgba(155, 104, 237, 0.1);">
+      <p class="highlight" style="font-size: 15px; margin-bottom: 8px;">คำเตือนลิขสิทธิ์และสิทธิ์ส่วนบุคคล</p>
+      <ul style="padding-left: 20px; font-size: 13px; line-height: 1.8; color: #6B4E90;">
+        <li><strong>ห้ามเซฟ (Save)</strong> รูปภาพทุกภาพในเว็บไซต์นี้เด็ดขาด</li>
+        <li><strong>ห้ามนำไปตัดต่อ</strong> ดัดแปลง แก้ไข หรือลบเครดิตนักวาด</li>
+        <li><strong>ห้ามนำไปใช้</strong> โดยไม่ได้รับอนุญาต</li>
+        <li><strong>ห้ามคัดลอกดีไซน์</strong> หรือนำไปแอบอ้างว่าเป็นของตนเอง</li>
+      </ul>
+    </div>
+
+    <button type="button" class="btn-accept" onclick="acceptRules()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> 
+        รับทราบและยอมรับ
+    </button>
   </div>
 </div>
 
@@ -297,6 +373,11 @@ textarea.form-control { min-height: 75px; resize: vertical; }
 <div id="main-wrapper">
   <header>
     <div class="logo-wrapper">
+      <div class="floating-star star-1"><svg width="100%" height="100%" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></div>
+      <div class="floating-star star-2"><svg width="100%" height="100%" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></div>
+      <div class="floating-star star-3"><svg width="100%" height="100%" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></div>
+      <div class="floating-star star-4"><svg width="100%" height="100%" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></div>
+      <div class="floating-star star-5"><svg width="100%" height="100%" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></div>
       <div class="logo">
         <img src="https://drive.google.com/thumbnail?id=1aTumT9SN2pzCyOtInZyv85ksTcZyv5g1&sz=w1000" alt="SuperBButter Logo">
       </div>
@@ -304,36 +385,59 @@ textarea.form-control { min-height: 75px; resize: vertical; }
     <h1>SuperBButter</h1>
 
     <nav class="nav-bar">
-      <div class="nav-item" id="nav-home" onclick="showPage('home', this)">
-        <span>🏠 โฮม</span>
+      <div class="nav-item active" id="nav-home" onclick="showPage('home', this)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-bottom:2px;"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+          <span>โฮม</span>
       </div>
       <div class="nav-item" id="nav-bread" onclick="showPage('bread', this)">
-        <span>🍞 ขนมปัง</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-bottom:2px;"><rect x="3" y="8" width="18" height="12" rx="2"></rect><path d="M3 8c0-3 3-4 6-4s5 1 9 4"></path></svg>
+          <span>ขนมปัง</span>
       </div>
       <div class="nav-item" id="nav-cake" onclick="showPage('cake', this)">
-        <span>🍰 เค้ก</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-bottom:2px;"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"></path><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"></path><path d="M12 11v-4"></path><path d="M12 3v1"></path></svg>
+          <span>เค้ก</span>
       </div>
       <div class="nav-item" id="nav-drink" onclick="showPage('drink', this)">
-        <span>🧋 เครื่องดื่ม</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-bottom:2px;"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg>
+          <span>เครื่องดื่ม</span>
       </div>
-      <div class="nav-item active" id="nav-map3d" onclick="showPage('map3d', this)">
-        <span>🗺️ แผนที่ 3D</span>
+      <div class="nav-item" id="nav-map3d" onclick="showPage('map3d', this)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-bottom:2px;"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg>
+          <span>แผนที่ 3D</span>
       </div>
     </nav>
   </header>
 
   <div class="container">
-    <!-- HOME PAGE -->
-    <div id="home" class="page">
-      <div class="section" style="text-align:center;">
-        <h2 style="font-size:20px;margin-bottom:8px;">ยินดีต้อนรับสู่ SuperBButter House</h2>
-        <p style="font-size:13.5px;line-height:1.7;">
-          เบเกอรี่โทนครีม-ม่วงพาสเทล พร้อมระบบ <strong>แผนที่ 3D</strong> ที่สามารถแบ่งเขต เพิ่มสถานที่อย่างคอนโด (แยกชั้น/ห้อง) ร้านค้า โรงเรียน โรงแรม โรงพยาบาล สถานีตำรวจ จุดตกปลา บาร์ ร้านขายอาวุธ ร้านสะดวกซื้อ และใส่ตัวละครพร้อมสตอรี่ลงไปได้ทันที
+    <!-- หน้าโฮม (คงคำเดิมทั้งหมด) -->
+    <div id="home" class="page active">
+      <div class="rule-box" style="text-align: center; border-color: var(--main); margin-bottom: 15px;">
+        <p style="font-size: 14px; font-weight: 500;">
+            เบเกอรี่เล็ก ๆ ที่เต็มไปด้วยขนมจากเชฟยอดฝีมือ
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle;"><path d="M12 2C8.69 2 6 4.69 6 8c0 2.21 1.2 4.14 3 5.19V16h6v-2.81c1.8-1.05 3-2.98 3-5.19 0-3.31-2.69-6-6-6z"></path><path d="M8 22h8"></path><path d="M10 19h4"></path></svg>
         </p>
-        <div style="margin-top:14px;">
-          <button class="btn-pill btn-primary" onclick="showPage('map3d', document.getElementById('nav-map3d'))">
-            🗺️ เปิดแผนที่ 3D เลย
-          </button>
+        <p style="font-size: 13px; opacity: 0.9;">
+            เด็ก ๆ ทุกคนคือขนมภายในร้านที่แสนอร่อย 
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+        </p>
+      </div>
+
+      <div class="section" style="padding: 15px;">
+        <h3 style="font-size: 16px; margin-bottom: 10px; display: flex; align-items: center; gap: 5px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            สัญลักษณ์ในครัว
+        </h3>
+        <div style="font-size: 13px; line-height: 1.8;">
+            <div><span class="status-light status-sp-ota"></span> <strong>SP / OTA :</strong> พร้อมสำหรับการย้ายบ้าน</div>
+            <div><span class="status-light status-eo"></span> <strong>EO :</strong> ยังลังเลใจ (พิจารณาอยู่ค่ะ)</div>
+            <div><span class="status-light status-forever"></span> <strong>Forever Home :</strong> ไม่ปล่อยแน่นอน ถ้าโสดอยู่จีบได้</div>
+            <div style="border-top: 1px dashed var(--main); margin: 8px 0;"></div>
+            
+            <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 5px; align-items: center;">
+                <span style="display:flex; align-items:center; gap: 6px;"><span class="usage-badge usage-personal"></span> ส่วนตัว</span>
+                <span style="display:flex; align-items:center; gap: 6px;"><span class="usage-badge usage-commercial"></span> เชิงพาณิชย์</span>
+                <span style="display:flex; align-items:center; gap: 6px;"><span class="usage-badge usage-full"></span> ขาด</span>
+            </div>
         </div>
       </div>
     </div>
@@ -341,38 +445,38 @@ textarea.form-control { min-height: 75px; resize: vertical; }
     <!-- BREAD / CAKE / DRINK PAGES -->
     <div id="bread" class="page">
       <div class="section">
-        <div class="category-header"><h2>🍞 เมนูขนมปัง</h2></div>
+        <div class="category-header"><h2>ขนมปัง</h2></div>
         <div class="category-container" id="list-bread"></div>
       </div>
     </div>
 
     <div id="cake" class="page">
       <div class="section">
-        <div class="category-header"><h2>🍰 เมนูเค้ก</h2></div>
+        <div class="category-header"><h2>เค้ก</h2></div>
         <div class="category-container" id="list-cake"></div>
       </div>
     </div>
 
     <div id="drink" class="page">
       <div class="section">
-        <div class="category-header"><h2>🧋 เมนูเครื่องดื่ม</h2></div>
+        <div class="category-header"><h2>เครื่องดื่ม</h2></div>
         <div class="category-container" id="list-drink"></div>
       </div>
     </div>
 
     <!-- =====================================================
-         🗺️ 3D WORLD MAP PAGE (เปิดเป็นหน้าเริ่มต้นหลังกดเข้าสู่ระบบ)
+         🗺️ แผนที่ 3D
          ===================================================== -->
-    <div id="map3d" class="page active">
+    <div id="map3d" class="page">
       <div class="section">
         <div class="map-top-bar">
           <div>
-            <h2 style="font-size:19px;font-weight:600;">🗺️ แผนที่โลก 3D (Interactive World Map)</h2>
+            <h2 style="font-size:18px;font-weight:600;">🗺️ แผนที่ 3D</h2>
             <p style="font-size:12px;opacity:0.85;">เลือกเขต คลิกสถานที่บนแผนที่ 3D เพื่อดูหรือเพิ่มตัวละครและสตอรี่</p>
           </div>
           <div class="map-action-btns">
-            <button class="btn-pill btn-secondary" onclick="openAddDistrictModal()">+ เพิ่มเขตใหม่</button>
-            <button class="btn-pill btn-primary" onclick="openAddPlaceModal()">+ เพิ่มสถานที่ในเขตนี้</button>
+            <button type="button" class="btn-pill btn-secondary" onclick="openAddDistrictModal()">+ เพิ่มเขตใหม่</button>
+            <button type="button" class="btn-pill btn-primary" onclick="openAddPlaceModal()">+ เพิ่มสถานที่ในเขตนี้</button>
           </div>
         </div>
 
@@ -387,11 +491,11 @@ textarea.form-control { min-height: 75px; resize: vertical; }
           </div>
 
           <div class="map-controls-floating">
-            <button class="map-ctrl-btn" title="หมุนซ้าย" onclick="rotateMap(-20)">↺</button>
-            <button class="map-ctrl-btn" title="หมุนขวา" onclick="rotateMap(20)">↻</button>
-            <button class="map-ctrl-btn" title="ซูมเข้า" onclick="zoomMap(0.12)">+</button>
-            <button class="map-ctrl-btn" title="ซูมออก" onclick="zoomMap(-0.12)">-</button>
-            <button class="map-ctrl-btn" title="รีเซ็ตมุมมอง" onclick="resetMapView()">⌖</button>
+            <button type="button" class="map-ctrl-btn" title="หมุนซ้าย" onclick="rotateMap(-20)">↺</button>
+            <button type="button" class="map-ctrl-btn" title="หมุนขวา" onclick="rotateMap(20)">↻</button>
+            <button type="button" class="map-ctrl-btn" title="ซูมเข้า" onclick="zoomMap(0.12)">+</button>
+            <button type="button" class="map-ctrl-btn" title="ซูมออก" onclick="zoomMap(-0.12)">-</button>
+            <button type="button" class="map-ctrl-btn" title="รีเซ็ตมุมมอง" onclick="resetMapView()">⌖</button>
           </div>
 
           <div class="map-stage-wrapper" id="map-stage-wrapper">
@@ -415,7 +519,7 @@ textarea.form-control { min-height: 75px; resize: vertical; }
   <div class="modal-content">
     <div class="modal-header">
       <h3 style="font-size:17px;">🌏 เพิ่มเขตใหม่ลงในแผนที่ 3D</h3>
-      <button class="modal-close" onclick="closeModal('modal-add-district')">✕</button>
+      <button type="button" class="modal-close" onclick="closeModal('modal-add-district')">✕</button>
     </div>
     <div class="form-group">
       <label class="form-label">ชื่อเขตใหม่</label>
@@ -442,7 +546,7 @@ textarea.form-control { min-height: 75px; resize: vertical; }
         <option value="farm">🌾 เหลืองครีม-ไร่นาสวน</option>
       </select>
     </div>
-    <button class="btn-pill btn-primary" style="width:100%;justify-content:center;" onclick="saveNewDistrict()">บันทึกเขตใหม่</button>
+    <button type="button" class="btn-pill btn-primary" style="width:100%;justify-content:center;" onclick="saveNewDistrict()">บันทึกเขตใหม่</button>
   </div>
 </div>
 
@@ -451,7 +555,7 @@ textarea.form-control { min-height: 75px; resize: vertical; }
   <div class="modal-content">
     <div class="modal-header">
       <h3 style="font-size:17px;">🏗️ เพิ่มสถานที่ใหม่</h3>
-      <button class="modal-close" onclick="closeModal('modal-add-place')">✕</button>
+      <button type="button" class="modal-close" onclick="closeModal('modal-add-place')">✕</button>
     </div>
 
     <div class="form-group">
@@ -517,7 +621,7 @@ textarea.form-control { min-height: 75px; resize: vertical; }
       </div>
     </div>
 
-    <button class="btn-pill btn-primary" style="width:100%;justify-content:center;" onclick="saveNewPlace()">ปักหมุดสถานที่บนแผนที่ 3D</button>
+    <button type="button" class="btn-pill btn-primary" style="width:100%;justify-content:center;" onclick="saveNewPlace()">ปักหมุดสถานที่บนแผนที่ 3D</button>
   </div>
 </div>
 
@@ -531,7 +635,7 @@ textarea.form-control { min-height: 75px; resize: vertical; }
   <div class="modal-content">
     <div class="modal-header">
       <h3 style="font-size:17px;">✨ ใส่ตัวละคร & สตอรี่ลงในสถานที่</h3>
-      <button class="modal-close" onclick="closeModal('modal-add-lore')">✕</button>
+      <button type="button" class="modal-close" onclick="closeModal('modal-add-lore')">✕</button>
     </div>
 
     <div class="form-group">
@@ -563,12 +667,12 @@ textarea.form-control { min-height: 75px; resize: vertical; }
       <textarea id="lore-story" class="form-control" style="min-height:105px;" placeholder="เขียนเรื่องราว ความทรงจำ หรือเหตุการณ์ที่เกิดขึ้นกับตัวละครนี้ในสถานที่แห่งนี้..."></textarea>
     </div>
 
-    <button class="btn-pill btn-primary" style="width:100%;justify-content:center;" onclick="saveCharacterLore()">บันทึกตัวละครและสตอรี่</button>
+    <button type="button" class="btn-pill btn-primary" style="width:100%;justify-content:center;" onclick="saveCharacterLore()">บันทึกตัวละครและสตอรี่</button>
   </div>
 </div>
 
 <script>
-const STORAGE_KEY = 'superbbutter_world3d_v2';
+const STORAGE_KEY = 'superbbutter_world3d_v3';
 
 const DISTRICT_THEMES = {
   city:     { bg: 'linear-gradient(135deg, #ede2ff 0%, #d8c4fc 100%)', hint: 'โทนเมืองพาสเทล คึกคัก มีตึกสูง ร้านค้า และคอนโด' },
@@ -581,4 +685,458 @@ const DISTRICT_THEMES = {
   river:    { bg: 'linear-gradient(135deg, #d8eeff 0%, #add7fa 100%)', hint: 'โทนแม่น้ำ ลำธาร สายน้ำไหลเย็น' },
   sea:      { bg: 'linear-gradient(135deg, #cbe3ff 0%, #9ac3fa 100%)', hint: 'โทนท้องทะเลกว้าง ท่าเรือ และเกาะแก่ง' },
   desert:   { bg: 'linear-gradient(135deg, #faeccb 0%, #f0d499 100%)', hint: 'โทนทะเลทราย เนินทราย และโอเอซิสกลางแดด' },
-  snow:     { bg: 'linear-gradient(
+  snow:     { bg: 'linear-gradient(135deg, #f2f8ff 0%, #d6e8fc 100%)', hint: 'โทนหิมะสีขาวบริสุทธิ์ อากาศหนาวเย็น' },
+  farm:     { bg: 'linear-gradient(135deg, #fff3cc 0%, #f5df9d 100%)', hint: 'โทนไร่นาและสวนผลไม้ กลิ่นดินและพืชผล' }
+};
+
+const PLACE_META = {
+  'บ้านเล็ก':      { icon: '🏠', color: '#9c7ae8' },
+  'บ้านใหญ่':      { icon: '🏡', color: '#7d5ad6' },
+  'บ้านหรู':       { icon: '🏰', color: '#b46be3' },
+  'บ้านโทรม':      { icon: '🏚️', color: '#8a819c' },
+  'คอนโด':        { icon: '🏢', color: '#6b4e90' },
+  'ร้านค้า':       { icon: '🛍️', color: '#c474d6' },
+  'ห้าง':          { icon: '🏬', color: '#8963ba' },
+  'โรงเรียน':      { icon: '🏫', color: '#5d86d6' },
+  'โรงแรม':       { icon: '🏨', color: '#a864c9' },
+  'โรงพยาบาล':    { icon: '🏥', color: '#e06c88' },
+  'สถานีตำรวจ':   { icon: '🚓', color: '#4f75c4' },
+  'จุดตกปลา':      { icon: '🎣', color: '#3b9ab8' },
+  'บาร์':          { icon: '🍸', color: '#b852a4' },
+  'ร้านขายอาวุธ':  { icon: '🗡️', color: '#7a528c' },
+  'ร้านสะดวกซื้อ':  { icon: '🏪', color: '#4da885' },
+  'สถานที่แปลก ๆ': { icon: '🔮', color: '#9452e8' },
+  'อื่น ๆ':        { icon: '📌', color: '#7e6ca1' }
+};
+
+function createDefaultWorldData() {
+  return {
+    activeDistrictId: 'd-city',
+    districts: [
+      { id: 'd-city', name: 'เขตเมือง', emoji: '🏙️', theme: 'city' },
+      { id: 'd-village', name: 'เขตหมู่บ้าน', emoji: '🏡', theme: 'village' },
+      { id: 'd-forest', name: 'เขตป่า', emoji: '🌲', theme: 'forest' },
+      { id: 'd-mountain', name: 'เขตเขา', emoji: '⛰️', theme: 'mountain' },
+      { id: 'd-beach', name: 'เขตชายหาด', emoji: '🏖️', theme: 'beach' },
+      { id: 'd-camp', name: 'เขตแคมป์', emoji: '⛺', theme: 'camp' },
+      { id: 'd-marsh', name: 'เขตบึง', emoji: '🪷', theme: 'marsh' },
+      { id: 'd-river', name: 'เขตแม่น้ำ ลำธาร', emoji: '🌊', theme: 'river' },
+      { id: 'd-sea', name: 'เขตทะเล', emoji: '🚢', theme: 'sea' },
+      { id: 'd-desert', name: 'เขตทะเลทราย', emoji: '🏜️', theme: 'desert' },
+      { id: 'd-snow', name: 'เขตหิมะ', emoji: '❄️', theme: 'snow' },
+      { id: 'd-farm', name: 'เขตไร่นา สวน', emoji: '🌾', theme: 'farm' }
+    ],
+    places: [
+      {
+        id: 'p-1', districtId: 'd-city', type: 'ร้านค้า', name: 'ร้าน SuperBButter สาขาหลัก',
+        desc: 'ร้านเบเกอรี่โทนครีม-ม่วงพาสเทลใจกลางเมือง กลิ่นขนมปังอบใหม่หอมฟุ้งตลอดวัน',
+        x: 34, y: 38,
+        characters: [
+          { id: 'c-1', charName: 'บัตเตอร์', role: 'เชฟประจำร้าน', story: 'กำลังอบขนมปังรอบเช้าและจดสูตรใหม่ลงสมุดเล่มโปรด' }
+        ]
+      },
+      {
+        id: 'p-2', districtId: 'd-city', type: 'คอนโด', name: 'คอนโดสกายวิวพาสเทล',
+        desc: 'คอนโดสูง 18 ชั้น แบ่งห้องพักตามชั้นต่าง ๆ พร้อมระเบียงชมวิวเมือง',
+        x: 65, y: 34,
+        condoInfo: { floors: 18, sampleRooms: 'ชั้น 5 ห้อง 502, ชั้น 18 ห้อง 1801' },
+        characters: [
+          { id: 'c-2', charName: 'ลูน่า', role: 'ผู้อยู่อาศัย', floor: 'ชั้น 5', room: 'ห้อง 502', story: 'ชอบจิบชาดูแสงไฟเมืองจากหน้าต่างห้องทุกคืนก่อนนอน' }
+        ]
+      },
+      {
+        id: 'p-3', districtId: 'd-city', type: 'ร้านขายอาวุธ', name: 'คลังศาตรามูนไลท์',
+        desc: 'ร้านขายอาวุธและอุปกรณ์ผจญภัยที่ซ่อนตัวอยู่ตรอกข้างห้างสรรพสินค้า',
+        x: 45, y: 68,
+        characters: []
+      },
+      {
+        id: 'p-4', districtId: 'd-city', type: 'สถานีตำรวจ', name: 'สถานีตำรวจเขตเมือง',
+        desc: 'ศูนย์ดูแลความปลอดภัยและรับแจ้งเหตุประจำเขตเมือง',
+        x: 72, y: 66,
+        characters: []
+      },
+      {
+        id: 'p-5', districtId: 'd-village', type: 'บ้านโทรม', name: 'กระท่อมไม้เก่าท้ายหมู่บ้าน',
+        desc: 'บ้านไม้หลังเล็กที่หลังคาเริ่มผุแต่เต็มไปด้วยความทรงจำเก่าแก่',
+        x: 30, y: 45,
+        characters: []
+      },
+      {
+        id: 'p-6', districtId: 'd-village', type: 'บ้านหรู', name: 'คฤหาสน์เนินดอกไม้',
+        desc: 'บ้านหลังใหญ่สไตล์หรูหราพร้อมสวนหน้าบ้านกว้างขวาง',
+        x: 68, y: 48,
+        characters: []
+      },
+      {
+        id: 'p-7', districtId: 'd-river', type: 'จุดตกปลา', name: 'โป๊ะไม้ริมลำธารใส',
+        desc: 'จุดตกปลายอดนิยมที่น้ำใสจนมองเห็นเงาปลาแหวกว่าย',
+        x: 50, y: 52,
+        characters: []
+      },
+      {
+        id: 'p-8', districtId: 'd-beach', type: 'บาร์', name: 'ซันเซ็ตบาร์ริมหาด',
+        desc: 'บาร์บรรยากาศชิลริมทะเล เปิดเพลงเบา ๆ ยามพระอาทิตย์ตก',
+        x: 55, y: 42,
+        characters: []
+      }
+    ]
+  };
+}
+
+let worldData = loadWorldData();
+let mapRotation = 38;
+let mapZoom = 1;
+let currentDetailPlaceId = null;
+
+function loadWorldData() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return createDefaultWorldData();
+    const parsed = JSON.parse(raw);
+    if (!parsed.districts || !parsed.places) return createDefaultWorldData();
+    return parsed;
+  } catch (e) {
+    return createDefaultWorldData();
+  }
+}
+
+function saveWorldData() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(worldData));
+  } catch (e) {}
+}
+
+function showPage(pageId, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const target = document.getElementById(pageId);
+  if (target) target.classList.add('active');
+  if (el) el.classList.add('active');
+  if (pageId === 'map3d') {
+    renderMap3D();
+  }
+}
+
+function renderMap3D() {
+  const district = worldData.districts.find(d => d.id === worldData.activeDistrictId) || worldData.districts[0];
+  if (!district) return;
+  worldData.activeDistrictId = district.id;
+
+  const strip = document.getElementById('district-strip');
+  if (!strip) return;
+
+  strip.innerHTML = worldData.districts.map(d => `
+    <button type="button" class="district-chip ${d.id === district.id ? 'active' : ''}" onclick="selectDistrict('${d.id}')">
+      <span>${d.emoji || '📍'}</span>
+      <span>${escapeHtml(d.name)}</span>
+    </button>
+  `).join('');
+
+  const themeObj = DISTRICT_THEMES[district.theme] || DISTRICT_THEMES.city;
+  const placesInDistrict = worldData.places.filter(p => p.districtId === district.id);
+
+  document.getElementById('hud-district-name').textContent = `${district.emoji || '📍'} ${district.name}`;
+  document.getElementById('hud-place-count').textContent = `${placesInDistrict.length} สถานที่ในเขตนี้`;
+  document.getElementById('district-theme-hint').textContent = themeObj.hint;
+
+  const board = document.getElementById('iso-board');
+  board.style.background = themeObj.bg;
+  board.style.backgroundSize = '34px 34px';
+  board.style.setProperty('--map-rot', `${mapRotation}deg`);
+
+  board.innerHTML = placesInDistrict.map(place => {
+    const meta = PLACE_META[place.type] || PLACE_META['อื่น ๆ'];
+    const charCount = (place.characters || []).length;
+    return `
+      <div class="iso-pin" style="left:${place.x}%; top:${place.y}%;" onclick="event.stopPropagation(); openPlaceDetail('${place.id}')">
+        <div class="pin-bldg-3d" style="background:${meta.color};">
+          <span>${meta.icon}</span>
+          ${charCount > 0 ? `<span class="pin-char-count">${charCount}</span>` : ''}
+        </div>
+        <div class="pin-label">${escapeHtml(place.name)}</div>
+      </div>
+    `;
+  }).join('');
+
+  const grid = document.getElementById('places-grid');
+  if (placesInDistrict.length === 0) {
+    grid.innerHTML = `
+      <div class="place-card" style="grid-column:1/-1;text-align:center;cursor:default;">
+        <p style="font-size:13.5px;">ยังไม่มีสถานที่ในเขตนี้ กดปุ่ม <strong>"+ เพิ่มสถานที่ในเขตนี้"</strong> เพื่อปักหมุดสถานที่แรกได้เลย</p>
+      </div>
+    `;
+  } else {
+    grid.innerHTML = placesInDistrict.map(place => {
+      const meta = PLACE_META[place.type] || PLACE_META['อื่น ๆ'];
+      const chars = place.characters || [];
+      return `
+        <div class="place-card" onclick="openPlaceDetail('${place.id}')">
+          <div>
+            <div class="place-card-top">
+              <div class="place-icon-badge" style="background:${meta.color};">${meta.icon}</div>
+              <div>
+                <div style="font-size:14.5px;font-weight:600;color:var(--darker);">${escapeHtml(place.name)}</div>
+                <span class="place-type-tag">${escapeHtml(place.type)}</span>
+                ${place.type === 'คอนโด' && place.condoInfo ? `<span class="place-type-tag">${place.condoInfo.floors} ชั้น</span>` : ''}
+              </div>
+            </div>
+            <p style="font-size:12.5px;margin-top:8px;line-height:1.45;color:#4e3b6b;">${escapeHtml(place.desc || 'ยังไม่ได้เพิ่มคำอธิบายสถานที่')}</p>
+          </div>
+
+          <div class="place-chars-preview">
+            ${chars.length === 0
+              ? `<span style="font-size:11.5px;opacity:0.7;">ยังไม่มีตัวละครในสถานที่นี้</span>`
+              : chars.map(c => `<span class="char-mini-pill">✦ ${escapeHtml(c.charName)}${c.room ? ` (${escapeHtml(c.room)})` : ''}</span>`).join('')
+            }
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  applyStageTransform();
+}
+
+function selectDistrict(districtId) {
+  worldData.activeDistrictId = districtId;
+  saveWorldData();
+  renderMap3D();
+}
+
+function rotateMap(delta) {
+  mapRotation += delta;
+  renderMap3D();
+}
+
+function zoomMap(delta) {
+  mapZoom = Math.min(1.6, Math.max(0.65, +(mapZoom + delta).toFixed(2)));
+  applyStageTransform();
+}
+
+function resetMapView() {
+  mapRotation = 38;
+  mapZoom = 1;
+  renderMap3D();
+}
+
+function applyStageTransform() {
+  const wrapper = document.getElementById('map-stage-wrapper');
+  if (wrapper) wrapper.style.transform = `scale(${mapZoom})`;
+}
+
+function openAddDistrictModal() {
+  document.getElementById('new-district-name').value = '';
+  document.getElementById('new-district-emoji').value = '✨';
+  document.getElementById('modal-add-district').style.display = 'block';
+}
+
+function saveNewDistrict() {
+  const name = document.getElementById('new-district-name').value.trim();
+  const emoji = document.getElementById('new-district-emoji').value.trim() || '✨';
+  const theme = document.getElementById('new-district-theme').value;
+  if (!name) return alert('กรุณากรอกชื่อเขตใหม่ก่อนครับ');
+
+  const newId = 'd-' + Date.now();
+  worldData.districts.push({ id: newId, name, emoji, theme });
+  worldData.activeDistrictId = newId;
+  saveWorldData();
+  closeModal('modal-add-district');
+  renderMap3D();
+}
+
+function openAddPlaceModal() {
+  const sel = document.getElementById('place-district');
+  sel.innerHTML = worldData.districts.map(d =>
+    `<option value="${d.id}" ${d.id === worldData.activeDistrictId ? 'selected' : ''}>${d.emoji || ''} ${escapeHtml(d.name)}</option>`
+  ).join('');
+
+  document.getElementById('place-name').value = '';
+  document.getElementById('place-desc').value = '';
+  document.getElementById('place-type').value = 'บ้านเล็ก';
+  document.getElementById('place-x').value = Math.floor(25 + Math.random() * 50);
+  document.getElementById('place-y').value = Math.floor(25 + Math.random() * 50);
+  toggleCondoInputs();
+  document.getElementById('modal-add-place').style.display = 'block';
+}
+
+function toggleCondoInputs() {
+  const type = document.getElementById('place-type').value;
+  document.getElementById('condo-extra-box').style.display = type === 'คอนโด' ? 'block' : 'none';
+}
+
+function saveNewPlace() {
+  const districtId = document.getElementById('place-district').value;
+  const type = document.getElementById('place-type').value;
+  const name = document.getElementById('place-name').value.trim();
+  const desc = document.getElementById('place-desc').value.trim();
+  const x = Math.min(88, Math.max(12, Number(document.getElementById('place-x').value) || 50));
+  const y = Math.min(88, Math.max(12, Number(document.getElementById('place-y').value) || 50));
+
+  if (!name) return alert('กรุณากรอกชื่อสถานที่เป็นอย่างน้อยครับ');
+
+  const placeObj = {
+    id: 'p-' + Date.now(),
+    districtId,
+    type,
+    name,
+    desc,
+    x,
+    y,
+    characters: []
+  };
+
+  if (type === 'คอนโด') {
+    placeObj.condoInfo = {
+      floors: Math.max(1, Number(document.getElementById('condo-floors').value) || 10),
+      sampleRooms: document.getElementById('condo-sample-rooms').value.trim()
+    };
+  }
+
+  worldData.places.push(placeObj);
+  worldData.activeDistrictId = districtId;
+  saveWorldData();
+  closeModal('modal-add-place');
+  renderMap3D();
+}
+
+function openPlaceDetail(placeId) {
+  currentDetailPlaceId = placeId;
+  const place = worldData.places.find(p => p.id === placeId);
+  if (!place) return;
+
+  const district = worldData.districts.find(d => d.id === place.districtId);
+  const meta = PLACE_META[place.type] || PLACE_META['อื่น ๆ'];
+  const chars = place.characters || [];
+
+  const condoSection = place.type === 'คอนโด' ? `
+    <div class="condo-box">
+      <div style="font-size:13px;font-weight:600;margin-bottom:4px;">🏢 ข้อมูลคอนโด (${place.condoInfo?.floors || 10} ชั้น)</div>
+      <div style="font-size:12.5px;">ห้อง/โซนที่ระบุไว้: ${escapeHtml(place.condoInfo?.sampleRooms || 'สามารถระบุชั้นและห้องของตัวละครแต่ละคนได้ตอนเพิ่มตัวละคร')}</div>
+    </div>
+  ` : '';
+
+  const loreListHtml = chars.length === 0
+    ? `<p style="font-size:13px;opacity:0.75;text-align:center;padding:12px;">ยังไม่มีตัวละครที่มีสตอรี่ในสถานที่นี้ กดปุ่ม "+ ใส่ตัวละคร & สตอรี่" เพื่อเพิ่มได้เลย</p>`
+    : chars.map(c => {
+        const locBadge = (c.floor || c.room)
+          ? `<span class="lore-room-badge">${escapeHtml([c.floor, c.room].filter(Boolean).join(' • '))}</span>`
+          : '';
+        return `
+          <div class="lore-card">
+            <div class="lore-card-head">
+              <div>
+                <div class="lore-char-name">✦ ${escapeHtml(c.charName)} ${locBadge}</div>
+                <div style="font-size:12px;color:var(--dark);font-weight:500;">${escapeHtml(c.role || 'ผู้มาเยือน')}</div>
+              </div>
+              <button type="button" class="btn-pill btn-danger" style="padding:4px 10px;font-size:11.5px;" onclick="deleteCharacterLore('${place.id}', '${c.id}')">ลบ</button>
+            </div>
+            <div class="lore-story-text">${escapeHtml(c.story || '—')}</div>
+          </div>
+        `;
+      }).join('');
+
+  document.getElementById('place-detail-content').innerHTML = `
+    <div class="modal-header">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="place-icon-badge" style="background:${meta.color};">${meta.icon}</div>
+        <div>
+          <h3 style="font-size:17px;">${escapeHtml(place.name)}</h3>
+          <div style="font-size:12px;opacity:0.85;">${escapeHtml(district?.name || '')} • ${escapeHtml(place.type)}</div>
+        </div>
+      </div>
+      <button type="button" class="modal-close" onclick="closeModal('modal-place-detail')">✕</button>
+    </div>
+
+    <p style="font-size:13px;line-height:1.6;margin-bottom:12px;">${escapeHtml(place.desc || 'ไม่มีคำอธิบายเพิ่มเติม')}</p>
+    ${condoSection}
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin:14px 0 10px;gap:8px;flex-wrap:wrap;">
+      <h4 style="font-size:15px;font-weight:600;">📖 ตัวละครและสตอรี่ในที่นี้ (${chars.length})</h4>
+      <button type="button" class="btn-pill btn-primary" onclick="openAddLoreModal('${place.id}')">+ ใส่ตัวละคร & สตอรี่</button>
+    </div>
+
+    <div>${loreListHtml}</div>
+
+    <div style="margin-top:16px;padding-top:12px;border-top:1.5px dashed rgba(196,164,247,0.5);display:flex;justify-content:space-between;align-items:center;">
+      <button type="button" class="btn-pill btn-danger" onclick="deletePlace('${place.id}')">🗑️ ลบสถานที่นี้</button>
+      <button type="button" class="btn-pill btn-secondary" onclick="closeModal('modal-place-detail')">ปิดหน้าต่าง</button>
+    </div>
+  `;
+
+  document.getElementById('modal-place-detail').style.display = 'block';
+}
+
+function openAddLoreModal(placeId) {
+  currentDetailPlaceId = placeId;
+  const place = worldData.places.find(p => p.id === placeId);
+  if (!place) return;
+
+  document.getElementById('lore-char-name').value = '';
+  document.getElementById('lore-role').value = '';
+  document.getElementById('lore-story').value = '';
+  document.getElementById('lore-floor').value = '';
+  document.getElementById('lore-room').value = '';
+  document.getElementById('lore-condo-fields').style.display = place.type === 'คอนโด' ? 'block' : 'none';
+  document.getElementById('modal-add-lore').style.display = 'block';
+}
+
+function saveCharacterLore() {
+  const place = worldData.places.find(p => p.id === currentDetailPlaceId);
+  if (!place) return;
+
+  const charName = document.getElementById('lore-char-name').value.trim();
+  const role = document.getElementById('lore-role').value.trim();
+  const story = document.getElementById('lore-story').value.trim();
+  const floor = document.getElementById('lore-floor').value.trim();
+  const room = document.getElementById('lore-room').value.trim();
+
+  if (!charName) return alert('กรุณากรอกชื่อตัวละครครับ');
+  if (!story) return alert('กรุณาเขียนสตอรี่ของตัวละครในสถานที่นี้ครับ');
+
+  place.characters = place.characters || [];
+  place.characters.push({
+    id: 'c-' + Date.now(),
+    charName,
+    role,
+    story,
+    floor,
+    room
+  });
+
+  saveWorldData();
+  closeModal('modal-add-lore');
+  openPlaceDetail(place.id);
+  renderMap3D();
+}
+
+function deleteCharacterLore(placeId, charId) {
+  const place = worldData.places.find(p => p.id === placeId);
+  if (!place) return;
+  if (!confirm('ยืนยันที่จะลบตัวละครและสตอรี่นี้ออกจากสถานที่ใช่ไหมครับ?')) return;
+  place.characters = (place.characters || []).filter(c => c.id !== charId);
+  saveWorldData();
+  openPlaceDetail(place.id);
+  renderMap3D();
+}
+
+function deletePlace(placeId) {
+  if (!confirm('ยืนยันที่จะลบสถานที่นี้และสตอรี่ทั้งหมดในสถานที่นี้ใช่ไหมครับ?')) return;
+  worldData.places = worldData.places.filter(p => p.id !== placeId);
+  saveWorldData();
+  closeModal('modal-place-detail');
+  renderMap3D();
+}
+
+function closeModal(id) {
+  document.getElementById(id).style.display = 'none';
+}
+
+function escapeHtml(str) {
+  return String(str || '').replace(/[&<>"']/g, s => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[s]));
+}
+</script>
+</body>
+</html>
